@@ -1,0 +1,453 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CozyDev — форум ресурсов для Minecraft</title>
+<meta name="description" content="CozyDev — форум, где делятся сборками, модами, плагинами, картами и ресурспаками для Minecraft.">
+<meta name="theme-color" content="#120d24">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --night:#120d24; --panel:#1b1436; --panel2:#241a47; --line:#3a2c6b;
+  --violet:#8b5cf6; --violet-d:#5b34c4; --soft:#a78bfa; --text:#ece8ff; --muted:#9d92c9;
+  --gold:#f5b83d; --lantern:#ffb347; --danger:#f0616d; --ok:#5fd38d;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Onest',system-ui,sans-serif;background:var(--night);color:var(--text);line-height:1.55;min-height:100vh;display:flex;flex-direction:column;
+  background-image:radial-gradient(ellipse at 15% -10%,#2d1d63 0,transparent 55%),radial-gradient(ellipse at 100% 30%,#241447 0,transparent 50%);background-attachment:fixed}
+a{color:var(--soft);text-decoration:none}
+a:hover{color:#fff}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.wrap{width:min(1080px,100% - 32px);margin-inline:auto}
+main{flex:1;padding-bottom:48px}
+
+/* header */
+header.top{position:sticky;top:0;z-index:20;background:rgba(18,13,36,.88);backdrop-filter:blur(10px);border-bottom:2px solid var(--line)}
+.bar{display:flex;align-items:center;gap:14px;height:64px}
+.brand{display:flex;align-items:center;gap:10px;font-family:'Silkscreen',monospace;font-weight:700;font-size:20px;color:#fff;letter-spacing:.5px}
+.brand img{width:38px;height:38px;border-radius:6px;image-rendering:auto;border:2px solid var(--line)}
+.brand b{color:var(--soft)}
+nav.links{display:flex;gap:4px;margin-left:8px}
+nav.links a{padding:8px 12px;border-radius:6px;color:var(--muted);font-weight:500}
+nav.links a:hover,nav.links a.on{background:var(--panel2);color:#fff}
+.search{flex:1;max-width:320px;margin-left:auto}
+.search input{width:100%;background:var(--panel);border:2px solid var(--line);border-radius:6px;padding:8px 12px;font-size:14px}
+.search input::placeholder{color:#7d72ad}
+.who{display:flex;align-items:center;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;background:var(--panel2);border:2px solid var(--line);border-radius:6px;font-weight:600;font-size:14px}
+.tag{font-size:11px;font-weight:700;padding:2px 6px;border-radius:4px;background:var(--gold);color:#2b1a00}
+
+/* block buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;border:0;border-radius:6px;padding:10px 16px;font-weight:600;background:var(--violet);color:#fff;
+  box-shadow:inset 0 -4px 0 rgba(0,0,0,.28),inset 0 2px 0 rgba(255,255,255,.18);transition:transform .08s,filter .15s}
+.btn:hover{filter:brightness(1.12);color:#fff}
+.btn:active{transform:translateY(2px)}
+.btn.ghost{background:var(--panel2);box-shadow:inset 0 -4px 0 rgba(0,0,0,.25),inset 0 0 0 2px var(--line)}
+.btn.gold{background:var(--gold);color:#2b1a00;box-shadow:inset 0 -4px 0 rgba(120,70,0,.35),inset 0 2px 0 rgba(255,255,255,.35)}
+.btn.red{background:#b83a47}
+.btn.sm{padding:6px 10px;font-size:13px}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+
+/* hero */
+.hero{margin-top:24px;border:2px solid var(--line);border-radius:10px;overflow:hidden;position:relative;min-height:230px;display:flex;align-items:flex-end;
+  background:linear-gradient(90deg,rgba(18,13,36,.96) 0,rgba(18,13,36,.75) 45%,rgba(18,13,36,.15) 100%),url(icon.png) right center/cover}
+.hero .in{padding:28px;max-width:560px}
+.hero h1{font-family:'Silkscreen',monospace;font-size:clamp(26px,5vw,40px);line-height:1.1;margin-bottom:10px}
+.hero p{color:#cfc6f5;margin-bottom:18px}
+.hero .acts{display:flex;gap:10px;flex-wrap:wrap}
+
+h2.sec{font-family:'Silkscreen',monospace;font-size:18px;margin:34px 0 14px;display:flex;align-items:center;gap:10px}
+h2.sec small{font-family:'Onest';font-size:13px;color:var(--muted);font-weight:400}
+
+/* categories */
+.cats{border:2px solid var(--line);border-radius:10px;overflow:hidden;background:var(--panel)}
+.cat{display:grid;grid-template-columns:52px 1fr auto;gap:14px;align-items:center;padding:14px 16px;border-bottom:2px solid var(--night);color:var(--text)}
+.cat:last-child{border-bottom:0}
+.cat:hover{background:var(--panel2);color:var(--text)}
+.cat .ic{width:44px;height:44px;border-radius:6px;display:grid;place-items:center;font-family:'Silkscreen',monospace;font-weight:700;color:#fff;box-shadow:inset 0 -4px 0 rgba(0,0,0,.28),inset 0 2px 0 rgba(255,255,255,.2)}
+.cat h3{font-size:16px}
+.cat p{font-size:13.5px;color:var(--muted)}
+.cat .cnt{text-align:right;font-size:13px;color:var(--muted)}
+.cat .cnt b{display:block;font-size:18px;color:#fff}
+
+/* resource rows */
+.list{display:flex;flex-direction:column;gap:8px}
+.row{display:grid;grid-template-columns:44px 1fr auto;gap:14px;align-items:center;padding:12px 14px;background:var(--panel);border:2px solid var(--line);border-radius:8px;color:var(--text)}
+.row:hover{border-color:var(--violet);color:var(--text)}
+.row.pin{border-color:#8a6a1d;background:linear-gradient(90deg,#2a2036,var(--panel))}
+.row .ic{width:44px;height:44px;border-radius:6px;display:grid;place-items:center;font-family:'Silkscreen',monospace;font-weight:700;color:#fff;box-shadow:inset 0 -4px 0 rgba(0,0,0,.28),inset 0 2px 0 rgba(255,255,255,.2)}
+.row h3{font-size:16px;margin-bottom:2px;overflow-wrap:anywhere}
+.meta{font-size:13px;color:var(--muted);display:flex;flex-wrap:wrap;gap:4px 12px}
+.stats{display:flex;gap:14px;font-size:13px;color:var(--muted)}
+.stats b{color:#fff}
+.badge{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:4px;background:var(--panel2);border:1px solid var(--line);color:var(--soft)}
+.badge.gold{background:#3a2c0d;border-color:#8a6a1d;color:var(--gold)}
+.empty{padding:36px 18px;text-align:center;color:var(--muted);background:var(--panel);border:2px dashed var(--line);border-radius:10px}
+.empty .btn{margin-top:12px}
+
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:22px 0 14px}
+.toolbar h1{font-family:'Silkscreen',monospace;font-size:22px;margin-right:auto}
+select,.field{background:var(--panel);border:2px solid var(--line);border-radius:6px;padding:9px 12px;width:100%}
+select{width:auto}
+textarea.field{min-height:150px;resize:vertical}
+
+/* post */
+.post{margin-top:24px;background:var(--panel);border:2px solid var(--line);border-radius:10px;padding:24px}
+.post h1{font-size:26px;overflow-wrap:anywhere;margin:8px 0}
+.post .body{margin:18px 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.dl{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:18px 0 10px}
+.warn{font-size:13px;color:#e9c97a;background:#2b2210;border:2px solid #5b4413;border-radius:6px;padding:10px 12px}
+.comments{margin-top:20px}
+.cm{background:var(--panel);border:2px solid var(--line);border-radius:8px;padding:12px 14px;margin-bottom:8px}
+.cm .h{display:flex;gap:10px;align-items:center;font-size:13px;color:var(--muted);margin-bottom:4px}
+.cm .h b{color:#fff}
+.cm .h button{margin-left:auto}
+.cm p{white-space:pre-wrap;overflow-wrap:anywhere}
+.back{display:inline-block;margin-top:20px;font-size:14px}
+
+/* admin */
+table{width:100%;border-collapse:collapse;background:var(--panel);border:2px solid var(--line);border-radius:10px;overflow:hidden;font-size:14px}
+th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line)}
+th{background:var(--panel2);font-weight:600;color:var(--soft)}
+td .btn{margin-right:4px}
+.tw{overflow-x:auto}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:16px}
+.kpi{background:var(--panel);border:2px solid var(--line);border-radius:8px;padding:14px}
+.kpi b{display:block;font-family:'Silkscreen',monospace;font-size:24px}
+.kpi span{font-size:13px;color:var(--muted)}
+
+/* dialog */
+dialog{margin:auto;border:2px solid var(--violet);border-radius:12px;background:var(--panel);color:var(--text);width:min(460px,100% - 24px);padding:0;box-shadow:0 20px 60px rgba(0,0,0,.6)}
+dialog::backdrop{background:rgba(8,5,20,.75)}
+dialog form{padding:22px;display:flex;flex-direction:column;gap:12px}
+dialog h2{font-family:'Silkscreen',monospace;font-size:18px}
+label{font-size:13px;color:var(--muted);display:flex;flex-direction:column;gap:5px}
+.tabs{display:flex;gap:6px}
+.tabs button{flex:1}
+.err{color:var(--danger);font-size:13px;min-height:18px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+
+/* toast */
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:var(--panel2);border:2px solid var(--violet);padding:10px 16px;border-radius:8px;opacity:0;pointer-events:none;transition:.25s;z-index:60;font-size:14px}
+#toast.show{opacity:1;transform:translateX(-50%)}
+
+/* footer */
+footer{background:#0d0919;border-top:2px solid var(--line)}
+.disc{padding:26px 0;font-size:13.5px;color:var(--muted);display:grid;gap:8px}
+.disc strong{color:#e9c97a}
+.order{background:linear-gradient(180deg,#1b1436,#2a1a5e);border-top:2px solid var(--line);padding:30px 0;text-align:center}
+.order p{margin-bottom:14px;color:#d8d0ff}
+.order .btn{font-size:17px;padding:14px 30px}
+
+@media(max-width:760px){
+  nav.links{display:none}
+  .bar{flex-wrap:wrap;height:auto;padding:10px 0}
+  .search{order:5;flex-basis:100%;max-width:none;margin:0}
+  .who{margin-left:auto}
+  .row{grid-template-columns:44px 1fr}
+  .row .stats{grid-column:2}
+  .cat{grid-template-columns:44px 1fr}
+  .cat .cnt{display:none}
+  .two{grid-template-columns:1fr}
+  .hero .in{padding:20px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap bar">
+    <a class="brand" href="#/" aria-label="CozyDev — главная"><img src="icon.png" alt=""><span>Cozy<b>Dev</b></span></a>
+    <nav class="links" id="nav">
+      <a href="#/" data-r="home">Форум</a>
+      <a href="#/list" data-r="list">Все ресурсы</a>
+    </nav>
+    <form class="search" id="searchForm" role="search"><input id="q" type="search" placeholder="Поиск по ресурсам" aria-label="Поиск по ресурсам"></form>
+    <div class="who" id="who"></div>
+  </div>
+</header>
+
+<main class="wrap" id="app"></main>
+
+<footer>
+  <div class="wrap disc">
+    <p><strong>Важно.</strong> Все файлы и ссылки на CozyDev публикуют пользователи. Мы не несём ответственности за безопасность файлов. Проверяйте всё антивирусом и скачивайте на свой риск.</p>
+    <p>CozyDev — неофициальный проект сообщества, не связан с Mojang Studios и Microsoft. Minecraft — торговая марка Mojang Studios.</p>
+  </div>
+  <div class="order">
+    <div class="wrap">
+      <p>Нужна сборка под ваш сервер или проект? Соберём под ключ.</p>
+      <a class="btn gold" href="https://t.me/c0zydev" target="_blank" rel="noopener">Заказать сборку</a>
+    </div>
+  </div>
+</footer>
+
+<dialog id="authDlg">
+  <form id="authForm" method="dialog">
+    <h2 id="authTitle">Вход</h2>
+    <div class="tabs">
+      <button type="button" class="btn ghost sm" data-tab="login">Вход</button>
+      <button type="button" class="btn ghost sm" data-tab="reg">Регистрация</button>
+    </div>
+    <label>Ник<input class="field" id="aName" autocomplete="username" maxlength="20" required></label>
+    <label>Пароль<input class="field" id="aPass" type="password" autocomplete="current-password" required></label>
+    <label id="aPass2Wrap" hidden>Повторите пароль<input class="field" id="aPass2" type="password" autocomplete="new-password"></label>
+    <div class="err" id="authErr" role="alert"></div>
+    <div class="two">
+      <button type="button" class="btn ghost" id="authCancel">Отмена</button>
+      <button class="btn" id="authOk">Войти</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="postDlg">
+  <form id="postForm" method="dialog">
+    <h2>Новый ресурс</h2>
+    <label>Название<input class="field" id="pTitle" maxlength="90" required></label>
+    <div class="two">
+      <label>Раздел<select id="pCat" class="field"></select></label>
+      <label>Версия Minecraft<input class="field" id="pVer" maxlength="20" placeholder="1.21.x"></label>
+    </div>
+    <label>Описание<textarea class="field" id="pDesc" maxlength="4000" required></textarea></label>
+    <label>Ссылка на файл<input class="field" id="pLink" type="url" placeholder="https://" required></label>
+    <div class="err" id="postErr" role="alert"></div>
+    <div class="two">
+      <button type="button" class="btn ghost" id="postCancel">Отмена</button>
+      <button class="btn">Опубликовать</button>
+    </div>
+  </form>
+</dialog>
+
+<div id="toast" role="status"></div>
+
+<script>
+'use strict';
+const KEY='cozydev_db_v1', SES='cozydev_session';
+const ADMIN={name:'Lowzik',hash:'6797c31c313968404e7b2f4d86a2c6ac30ca5c1145bde349531a749732bcadd4'};
+const CATS=[
+  {id:'builds',name:'Сборки',ab:'Сб',color:'#8b5cf6',desc:'Готовые сборки для клиента и сервера'},
+  {id:'mods',name:'Моды',ab:'Мд',color:'#e0762f',desc:'Fabric, Forge, NeoForge'},
+  {id:'plugins',name:'Плагины',ab:'Пл',color:'#2fa3a8',desc:'Paper, Spigot, Purpur'},
+  {id:'packs',name:'Ресурспаки',ab:'Рп',color:'#4f9d4a',desc:'Текстуры, модели, звуки'},
+  {id:'maps',name:'Карты',ab:'Кр',color:'#b8742a',desc:'Постройки, приключения, спавны'},
+  {id:'shaders',name:'Шейдеры',ab:'Шд',color:'#c4437f',desc:'Шейдеры и настройки графики'},
+  {id:'chat',name:'Общение',ab:'Об',color:'#4a6fd8',desc:'Вопросы, идеи, новости проекта'}
+];
+const cat=id=>CATS.find(c=>c.id===id)||CATS[0];
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=t=>new Date(t).toLocaleDateString('ru-RU',{day:'numeric',month:'short',year:'numeric'});
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+async function sha(s){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+
+/* storage */
+let db;
+function load(){
+  try{db=JSON.parse(localStorage.getItem(KEY))}catch(e){db=null}
+  const fresh=!db||!Array.isArray(db.users);
+  if(fresh)db={users:[],posts:[]};
+  let a=db.users.find(u=>u.name.toLowerCase()===ADMIN.name.toLowerCase());
+  if(!a){a={name:ADMIN.name,created:Date.now()};db.users.push(a)}
+  Object.assign(a,{name:ADMIN.name,hash:ADMIN.hash,role:'admin',banned:false});
+  if(fresh){
+    db.posts.push({id:uid(),title:'Добро пожаловать на CozyDev',cat:'chat',ver:'',pinned:true,author:ADMIN.name,created:Date.now(),likes:[],comments:[],link:'https://t.me/c0zydev',
+      desc:'Здесь можно выкладывать свои сборки, моды, плагины, карты и ресурспаки, а также находить чужие.\n\nЧтобы опубликовать ресурс, зарегистрируйтесь и нажмите «Добавить ресурс».\n\nПравила простые: не выкладывайте чужое без разрешения автора и пишите понятное описание.'});
+  }
+  save();
+}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){toast('Не удалось сохранить данные')}}
+function me(){const n=localStorage.getItem(SES);if(!n)return null;const u=db.users.find(x=>x.name===n);return u&&!u.banned?u:null}
+const isAdmin=()=>me()?.role==='admin';
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('show'),2400)}
+
+/* header */
+function renderWho(){
+  const u=me();
+  $('#who').innerHTML=u
+   ?`<span class="chip">${esc(u.name)}${u.role==='admin'?' <span class="tag">админ</span>':''}</span>
+     ${u.role==='admin'?'<a class="btn ghost sm" href="#/admin">Панель</a>':''}
+     <button class="btn ghost sm" id="logout">Выйти</button>`
+   :`<button class="btn ghost sm" id="loginBtn">Войти</button><button class="btn sm" id="regBtn">Регистрация</button>`;
+  $('#logout')?.addEventListener('click',()=>{localStorage.removeItem(SES);renderWho();route();toast('Вы вышли из аккаунта')});
+  $('#loginBtn')?.addEventListener('click',()=>openAuth('login'));
+  $('#regBtn')?.addEventListener('click',()=>openAuth('reg'));
+}
+
+/* views */
+const icon=c=>`<span class="ic" style="background:${cat(c).color}">${cat(c).ab}</span>`;
+function postRow(p){
+  return `<a class="row ${p.pinned?'pin':''}" href="#/r/${p.id}">${icon(p.cat)}
+    <div><h3>${p.pinned?'<span class="badge gold">Закреплено</span> ':''}${esc(p.title)}</h3>
+    <div class="meta"><span>${esc(cat(p.cat).name)}</span>${p.ver?`<span>MC ${esc(p.ver)}</span>`:''}<span>${esc(p.author)}</span><span>${fmt(p.created)}</span></div></div>
+    <div class="stats"><span><b>${p.likes.length}</b> лайков</span><span><b>${p.comments.length}</b> ответов</span></div></a>`;
+}
+const sorted=a=>[...a].sort((x,y)=>(y.pinned-x.pinned)||(y.created-x.created));
+function addBtn(){return `<button class="btn" data-act="new">Добавить ресурс</button>`}
+
+function vHome(){
+  const latest=sorted(db.posts).slice(0,8);
+  return `<section class="hero"><div class="in"><h1>CozyDev</h1>
+    <p>Форум для Minecraft: сборки, моды, плагины, карты и ресурспаки от игроков и разработчиков.</p>
+    <div class="acts">${addBtn()}<a class="btn ghost" href="#/list">Смотреть ресурсы</a></div></div></section>
+    <h2 class="sec">Разделы</h2>
+    <div class="cats">${CATS.map(c=>{const n=db.posts.filter(p=>p.cat===c.id).length;
+      return `<a class="cat" href="#/list/${c.id}"><span class="ic" style="background:${c.color}">${c.ab}</span>
+      <div><h3>${c.name}</h3><p>${c.desc}</p></div><div class="cnt"><b>${n}</b>тем</div></a>`}).join('')}</div>
+    <h2 class="sec">Свежее <small>последние публикации</small></h2>
+    <div class="list">${latest.map(postRow).join('')}</div>`;
+}
+function vList(cid,q){
+  q=(q||'').toLowerCase();
+  let a=db.posts.filter(p=>(!cid||p.cat===cid)&&(!q||(p.title+' '+p.desc+' '+p.author).toLowerCase().includes(q)));
+  const s=$('#sort')?.value||'new';
+  a=s==='pop'?[...a].sort((x,y)=>y.likes.length-x.likes.length):sorted(a);
+  return `<div class="toolbar"><h1>${cid?esc(cat(cid).name):'Все ресурсы'}</h1>
+    <select id="sort" aria-label="Сортировка"><option value="new">Сначала новые</option><option value="pop"${s==='pop'?' selected':''}>Сначала популярные</option></select>
+    ${addBtn()}</div>
+    <div class="list">${a.length?a.map(postRow).join(''):`<div class="empty">${q?'Ничего не найдено. Попробуйте другой запрос.':'В этом разделе пока пусто.'}<br>${addBtn()}</div>`}</div>`;
+}
+function vPost(id){
+  const p=db.posts.find(x=>x.id===id);
+  if(!p)return `<div class="empty" style="margin-top:24px">Такой темы нет или она удалена.<br><a class="btn" href="#/">На главную</a></div>`;
+  const u=me(), own=u&&u.name===p.author, adm=isAdmin(), liked=u&&p.likes.includes(u.name);
+  const safe=/^https?:\/\//i.test(p.link);
+  return `<a class="back" href="#/list/${p.cat}">← ${esc(cat(p.cat).name)}</a>
+  <article class="post">
+    <div class="meta"><span class="badge">${esc(cat(p.cat).name)}</span>${p.ver?`<span class="badge">MC ${esc(p.ver)}</span>`:''}${p.pinned?'<span class="badge gold">Закреплено</span>':''}</div>
+    <h1>${esc(p.title)}</h1>
+    <div class="meta"><span>Автор: <b>${esc(p.author)}</b></span><span>${fmt(p.created)}</span></div>
+    <div class="body">${esc(p.desc)}</div>
+    <div class="dl">
+      ${safe?`<a class="btn" href="${esc(p.link)}" target="_blank" rel="noopener noreferrer nofollow">Перейти к файлу</a>`:''}
+      <button class="btn ghost" data-act="like" data-id="${p.id}">${liked?'Убрать лайк':'Нравится'} · ${p.likes.length}</button>
+      ${adm?`<button class="btn ghost" data-act="pin" data-id="${p.id}">${p.pinned?'Открепить':'Закрепить'}</button>`:''}
+      ${(own||adm)?`<button class="btn red" data-act="delpost" data-id="${p.id}">Удалить</button>`:''}
+    </div>
+    <p class="warn">Файл загружен пользователем. Мы не несём ответственности за безопасность файлов — проверяйте их перед запуском.</p>
+  </article>
+  <section class="comments"><h2 class="sec">Ответы <small>${p.comments.length}</small></h2>
+    ${p.comments.map(c=>`<div class="cm"><div class="h"><b>${esc(c.author)}</b><span>${fmt(c.created)}</span>
+      ${(u&&(u.name===c.author||adm))?`<button class="btn ghost sm" data-act="delcm" data-id="${p.id}" data-cm="${c.id}">Удалить</button>`:''}</div><p>${esc(c.text)}</p></div>`).join('')||'<div class="empty">Ответов пока нет.</div>'}
+    ${u?`<form id="cmForm" data-id="${p.id}" style="margin-top:12px;display:grid;gap:10px"><textarea class="field" id="cmText" maxlength="1500" placeholder="Ваш ответ" required style="min-height:90px"></textarea><div><button class="btn">Отправить</button></div></form>`
+       :`<p style="margin-top:12px;color:var(--muted)">Чтобы ответить, <a href="#" data-act="login">войдите</a> в аккаунт.</p>`}
+  </section>`;
+}
+function vAdmin(){
+  if(!isAdmin())return `<div class="empty" style="margin-top:24px">Нужны права администратора.</div>`;
+  return `<div class="toolbar"><h1>Панель администратора</h1></div>
+  <div class="kpis"><div class="kpi"><b>${db.users.length}</b><span>пользователей</span></div><div class="kpi"><b>${db.posts.length}</b><span>тем</span></div>
+  <div class="kpi"><b>${db.posts.reduce((n,p)=>n+p.comments.length,0)}</b><span>ответов</span></div><div class="kpi"><b>${db.users.filter(u=>u.banned).length}</b><span>заблокировано</span></div></div>
+  <div class="tw"><table><thead><tr><th>Ник</th><th>Роль</th><th>Тем</th><th>Статус</th><th>Действия</th></tr></thead><tbody>
+  ${db.users.map(u=>{const main=u.name===ADMIN.name;return `<tr><td>${esc(u.name)}</td><td>${u.role==='admin'?'Админ':'Участник'}</td>
+    <td>${db.posts.filter(p=>p.author===u.name).length}</td><td>${u.banned?'Заблокирован':'Активен'}</td>
+    <td>${main?'—':`<button class="btn ghost sm" data-act="ban" data-u="${esc(u.name)}">${u.banned?'Разблокировать':'Заблокировать'}</button>
+      <button class="btn ghost sm" data-act="role" data-u="${esc(u.name)}">${u.role==='admin'?'Снять админа':'Сделать админом'}</button>
+      <button class="btn red sm" data-act="deluser" data-u="${esc(u.name)}">Удалить</button>`}</td></tr>`}).join('')}
+  </tbody></table></div>`;
+}
+
+/* router */
+function route(){
+  const h=location.hash.replace(/^#\/?/,'').split('/');
+  const app=$('#app');
+  document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.dataset.r===(h[0]==='list'?'list':h[0]===''?'home':'')));
+  if(h[0]==='list')app.innerHTML=vList(h[1],$('#q').value);
+  else if(h[0]==='r')app.innerHTML=vPost(h[1]);
+  else if(h[0]==='admin')app.innerHTML=vAdmin();
+  else app.innerHTML=vHome();
+  window.scrollTo(0,0);
+}
+window.addEventListener('hashchange',route);
+
+/* dialogs */
+let mode='login';
+function openAuth(m){
+  mode=m;$('#authErr').textContent='';$('#authForm').reset();
+  $('#authTitle').textContent=m==='login'?'Вход':'Регистрация';
+  $('#authOk').textContent=m==='login'?'Войти':'Создать аккаунт';
+  $('#aPass2Wrap').hidden=m==='login';$('#aPass2').required=m!=='login';
+  $('#aPass').autocomplete=m==='login'?'current-password':'new-password';
+  $('#authDlg').showModal();
+}
+document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>openAuth(b.dataset.tab)));
+$('#authCancel').addEventListener('click',()=>$('#authDlg').close());
+$('#authForm').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const name=$('#aName').value.trim(),pass=$('#aPass').value,err=$('#authErr');
+  err.textContent='';
+  if(mode==='reg'){
+    if(!/^[A-Za-z0-9_\u0400-\u04FF]{3,20}$/.test(name))return err.textContent='Ник: 3–20 символов, буквы, цифры и _';
+    if(pass.length<6)return err.textContent='Пароль должен быть не короче 6 символов';
+    if(pass!==$('#aPass2').value)return err.textContent='Пароли не совпадают';
+    if(db.users.some(u=>u.name.toLowerCase()===name.toLowerCase()))return err.textContent='Этот ник уже занят';
+    db.users.push({name,hash:await sha(pass),role:'user',banned:false,created:Date.now()});save();
+    localStorage.setItem(SES,name);toast('Аккаунт создан');
+  }else{
+    const u=db.users.find(x=>x.name.toLowerCase()===name.toLowerCase());
+    if(!u||u.hash!==await sha(pass))return err.textContent='Неверный ник или пароль';
+    if(u.banned)return err.textContent='Этот аккаунт заблокирован';
+    localStorage.setItem(SES,u.name);toast('Добро пожаловать, '+u.name);
+  }
+  $('#authDlg').close();renderWho();route();
+});
+
+function openPost(){
+  if(!me()){toast('Сначала войдите в аккаунт');return openAuth('login')}
+  $('#pCat').innerHTML=CATS.map(c=>`<option value="${c.id}">${c.name}</option>`).join('');
+  const m=location.hash.match(/^#\/list\/(\w+)/);if(m&&cat(m[1]))$('#pCat').value=m[1];
+  $('#postErr').textContent='';$('#postDlg').showModal();
+}
+$('#postCancel').addEventListener('click',()=>$('#postDlg').close());
+$('#postForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const u=me(),link=$('#pLink').value.trim();
+  if(!u)return;
+  if(!/^https?:\/\/\S+$/i.test(link))return $('#postErr').textContent='Ссылка должна начинаться с http:// или https://';
+  const p={id:uid(),title:$('#pTitle').value.trim(),cat:$('#pCat').value,ver:$('#pVer').value.trim(),desc:$('#pDesc').value.trim(),link,author:u.name,created:Date.now(),likes:[],comments:[],pinned:false};
+  db.posts.push(p);save();$('#postForm').reset();$('#postDlg').close();
+  location.hash='#/r/'+p.id;toast('Ресурс опубликован');
+});
+
+/* actions */
+document.addEventListener('click',e=>{
+  const t=e.target.closest('[data-act]');if(!t)return;
+  const a=t.dataset.act,u=me();
+  if(a==='login'){e.preventDefault();return openAuth('login')}
+  if(a==='new')return openPost();
+  const p=db.posts.find(x=>x.id===t.dataset.id);
+  if(a==='like'){if(!u){toast('Войдите, чтобы ставить лайки');return openAuth('login')}
+    p.likes=p.likes.includes(u.name)?p.likes.filter(n=>n!==u.name):[...p.likes,u.name];save();route()}
+  if(a==='pin'&&isAdmin()){p.pinned=!p.pinned;save();route()}
+  if(a==='delpost'&&u&&(u.name===p.author||isAdmin())&&confirm('Удалить эту тему?')){db.posts=db.posts.filter(x=>x!==p);save();location.hash='#/list';toast('Тема удалена')}
+  if(a==='delcm'&&u){const c=p.comments.find(x=>x.id===t.dataset.cm);
+    if(c&&(u.name===c.author||isAdmin())){p.comments=p.comments.filter(x=>x!==c);save();route()}}
+  const tu=db.users.find(x=>x.name===t.dataset.u);
+  if(tu&&isAdmin()&&tu.name!==ADMIN.name){
+    if(a==='ban'){tu.banned=!tu.banned;save();route()}
+    if(a==='role'){tu.role=tu.role==='admin'?'user':'admin';save();route()}
+    if(a==='deluser'&&confirm('Удалить пользователя '+tu.name+' и все его темы?')){
+      db.users=db.users.filter(x=>x!==tu);db.posts=db.posts.filter(x=>x.author!==tu.name);save();route()}
+  }
+});
+document.addEventListener('change',e=>{if(e.target.id==='sort')route()});
+document.addEventListener('submit',e=>{
+  if(e.target.id!=='cmForm')return;e.preventDefault();
+  const u=me(),p=db.posts.find(x=>x.id===e.target.dataset.id);if(!u||!p)return;
+  p.comments.push({id:uid(),author:u.name,text:$('#cmText').value.trim(),created:Date.now()});save();route();
+});
+$('#searchForm').addEventListener('submit',e=>{e.preventDefault();
+  if(!location.hash.startsWith('#/list'))location.hash='#/list';else route()});
+
+/* start */
+if(!window.crypto||!crypto.subtle){document.body.insertAdjacentHTML('afterbegin','<p style="padding:10px;text-align:center;background:#5b1d25">Для работы входа нужен защищённый адрес (https).</p>')}
+load();renderWho();route();
+</script>
+</body>
+</html>
